@@ -9,6 +9,6 @@ call npm install .
 
 :StartServer
 echo (%time%) starting the bot
-start /wait node %~dp0/mcf-bet-public-main/start.js
+start /wait node start.js
 echo (%time%) restarting the bot
 goto StartServer
