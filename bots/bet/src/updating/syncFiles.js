@@ -13,7 +13,9 @@ const readJson = file => fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 
 
 function writeJson(file, value) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, `${JSON.stringify(value, null, '\t')}\n`);
+    const temp = `${file}.tmp`;
+    fs.writeFileSync(temp, `${JSON.stringify(value, null, '\t')}\n`);
+    fs.renameSync(temp, file); // whole or not at all: a file cut off halfway would lose the user's edits
 }
 
 async function syncFiles(_manifest, { root = process.cwd(), exePath = process.execPath, official = shipped } = {}) {

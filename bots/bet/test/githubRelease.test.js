@@ -98,3 +98,12 @@ test('new messages arrive with the exe, edited ones stay, and a broken file is n
     await sync({ hi: 'hi 3' });
     expect(fs.readFileSync(file, 'utf8')).toBe('{ "hi": ');
 });
+
+test('a write that stops halfway leaves the messages the user edited', async () => {
+    const file = path.join(root, 'locales', 'zh_TW.json');
+    fs.writeFileSync(file, JSON.stringify({ hi: 'mine' }));
+    const { writeFileSync } = fs;
+    fs.writeFileSync = (target, text) => { writeFileSync(target, text.slice(0, 5)); throw new Error('disk full'); };
+    try { await syncFiles(null, { root, exePath, official: { hi: 'hi 4' } }); } finally { fs.writeFileSync = writeFileSync; }
+    expect(JSON.parse(fs.readFileSync(file, 'utf8'))).toEqual({ hi: 'mine' });
+});
