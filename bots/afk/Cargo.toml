@@ -1,0 +1,36 @@
+[package]
+name = "mcf-afk"
+version = "3.0.0"
+edition = "2021"
+description = "Zero-dependency ultra-compact pure-Rust multi-version (1.20–26.3) Minecraft AFK bot with 1:1 vanilla client physics"
+
+[dependencies]
+
+[dev-dependencies]
+# Property tests only: dev-dependencies never reach the exe
+proptest = "1"
+
+# A workspace of its own: the repo's workspace excludes afk, so cargo would go on searching parent folders and fail in a
+# checkout nested inside another (the agent worktrees under .claude/worktrees)
+[workspace]
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+overflow-checks = false
+debug = false
+incremental = false
+
+# Allowed, not fixed: rewriting would change the size-tuned no_std binary, which no automated test runs
+[lints.clippy]
+chunks_exact_to_as_chunks = "allow"
+field_reassign_with_default = "allow"
+manual_c_str_literals = "allow"
+manual_div_ceil = "allow"
+manual_is_multiple_of = "allow"
+manual_range_contains = "allow"
+missing_transmute_annotations = "allow"
+needless_range_loop = "allow"

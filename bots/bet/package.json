@@ -1,0 +1,39 @@
+{
+  "name": "@jimmybot/bet",
+  "description": "an opensource gambling bot made for mcFallout.net",
+  "dependencies": {
+    "decimal.js": "^10.6.0",
+    "discord.js": "^14.26.4",
+    "minecraft-data": "^3.119.0",
+    "mineflayer": "^4.37.1",
+    "prismarine-auth": "^3.1.1",
+    "smol-toml": "^1.7.0",
+    "vec3": "^0.2.0"
+  },
+  "version": "3.3.1",
+  "main": "index.js",
+  "scripts": {
+    "start": "bun run index.js",
+    "migrate": "bun run scripts/migrate.js",
+    "test": "bun test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jimmy20180130/jimmybot-public.git"
+  },
+  "keywords": [
+    "minecraft",
+    "mineflayer",
+    "bot",
+    "gamble"
+  ],
+  "author": "jimmy20180130",
+  "license": "GPL-3.0-or-later",
+  "bugs": {
+    "url": "https://github.com/jimmy20180130/jimmybot-public/issues"
+  },
+  "homepage": "https://github.com/jimmy20180130/jimmybot-public#readme",
+  "devDependencies": {
+    "fast-check": "^4.11.0"
+  }
+}

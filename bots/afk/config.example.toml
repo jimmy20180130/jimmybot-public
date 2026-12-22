@@ -1,0 +1,54 @@
+# ==============================================================================
+# 廢土掛機機器人 (mcf-afk) 純 Rust 多版本設定檔 (支援 Minecraft 1.20 ~ 26.3)
+# ==============================================================================
+
+# 被 Logger 傳送時的全域預設分流 / 傳送指令 (可被個別 Bot 覆蓋)
+# server = "/server server97"
+# warp = "/homes afk"
+
+[minecraft]
+# 全域白名單 (TPA 自動 /tok，其他人自動 /tno)
+whitelist = ["your_name"]
+
+# 過濾廢土雜訊頻道 (閒聊 / 公共 / 系統提示等)，可被個別 Bot 覆蓋
+filter_noise = false
+
+# ==============================================================================
+# 全域定時廣告 / 指令 (套用到所有 Bot，interval 單位為毫秒)
+# ==============================================================================
+# [[advertisement]]
+# text = "/homes afk"
+# interval = 605000
+
+# ==============================================================================
+# Bot 清單 (可同時掛多隻，每隻可獨立指定版本與功能開關)
+# ==============================================================================
+[[bots]]
+host = "mcfallout.net"
+port = 25565
+# Microsoft 帳號識別名稱 (用作快取 key，例如信箱或遊戲 ID)
+username = "your_bot_account"
+# 支援 1.20 ~ 26.3 所有正式版 (例如 "1.20.1", "1.21.4", "1.21.11", "26.1.2", "26.2", "26.3")
+version = "26.3"
+
+# Bot 專屬白名單 (會與 [minecraft].whitelist 合併)
+whitelist = []
+
+# 功能開關 (皆可依需求自由開啟或關閉)
+physics_enabled = true       # 1:1 原版 Minecraft 客戶端物理模擬 (關閉則鎖定伺服器位置)
+auto_eat = true              # 飢餓時自動吃背包/快捷欄/副手食物
+auto_eat_threshold = 16      # 飽食度 <= 此值時觸發自動進食 (0~20)
+auto_respawn = true          # 死亡自動重生
+auto_reconnect = true        # 斷線 / 被踢自動重連 (指數退避 5~60 秒)
+tpa_auto_handle = true       # 自動處理廢土 TPA (白名單 /tok，非白名單 /tno)
+summon_auto_return = true    # 被 Logger 召喚時自動回原分流與家
+filter_noise = false         # 是否隱藏廢土雜訊訊息
+
+# 該 Bot 被 Logger 傳送時要執行的指令 (未填則使用全域 server / warp)
+# server = "/server server97"
+# warp = "/homes afk"
+
+# 個別 Bot 專屬定時廣告 / 指令
+# [[bots.advertisement]]
+# text = "我是 Bot 1"
+# interval = 605000
