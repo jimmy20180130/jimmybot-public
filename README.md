@@ -35,6 +35,7 @@
       </ul>
     </li>
     <li><a href="#使用方式">使用方式</a></li>
+    <li><a href="#從原始碼執行">從原始碼執行</a></li>
     <li><a href="#參與貢獻">參與貢獻</a></li>
     <li><a href="#授權">授權</a></li>
     <li><a href="#聯絡">聯絡</a></li>
@@ -70,42 +71,46 @@
 
 * 一台一直開著的 Windows 電腦
 * 一個 Minecraft 正版帳號給機器人用，建議用小號
-* 對賭機器人: [Bun](https://bun.sh) 和一個你有管理權限的 Discord 伺服器
-  ```powershell
-  powershell -c "irm bun.sh/install.ps1 | iex"
-  ```
-* 掛機機器人: [Rust](https://rustup.rs) nightly (安裝 Rust 時請一併勾選 Visual Studio C++ Build Tools)
-  ```powershell
-  rustup toolchain install nightly --component rust-src
-  ```
+* 對賭機器人: 一個你有管理權限的 Discord 伺服器
 
 ### 安裝
 
-1. 下載原始碼
-   ```sh
-   git clone https://github.com/jimmy20180130/jimmybot-public.git
-   cd jimmybot-public
-   ```
-2. 對賭機器人: 安裝套件
-   ```sh
-   bun install
-   ```
-3. 掛機機器人: 建置執行檔
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File bots/afk/build.ps1
-   ```
+1. 到 [Releases](https://github.com/jimmy20180130/jimmybot-public/releases) 找到要用的機器人的最新版本: `bet-v` 開頭是對賭機器人，`afk-v` 開頭是掛機機器人
+2. 下載 `mcf-bet-bot.exe` 或 `mcf-afk.exe`，放進一個新資料夾
+
+想確認檔案是這個 repo 建置的，可以用 [GitHub CLI](https://cli.github.com) 檢查:
+
+```sh
+gh attestation verify mcf-bet-bot.exe --repo jimmy20180130/jimmybot-public
+```
 
 <p align="right">(<a href="#readme-top">回到頂端</a>)</p>
 
 ## 使用方式
 
-對賭機器人: 第一次啟動會跑設定選單，照著填完就會產生 `bots/bet/config.toml` (資料庫在 `bots/bet/data/`)。Discord 機器人，機台和每個設定的意思都在 [bots/bet/README.md](bots/bet/README.md)。
+雙擊執行檔。第一次啟動會跑設定選單，照著填完就會在同一個資料夾產生 `config.toml`。有新版本時，啟動時會問要不要更新。
+
+每個設定和指令的說明: [對賭機器人](bots/bet/README.md)，[掛機機器人](bots/afk/README.md)。
+
+<p align="right">(<a href="#readme-top">回到頂端</a>)</p>
+
+## 從原始碼執行
+
+對賭機器人需要 [Bun](https://bun.sh)，掛機機器人需要 [Rust](https://rustup.rs) (安裝時請一併勾選 Visual Studio C++ Build Tools)。
 
 ```sh
+git clone https://github.com/jimmy20180130/jimmybot-public.git
+cd jimmybot-public
+bun install
 bun start
 ```
 
-掛機機器人: 把做好的 `bots/afk/target/x86_64-pc-windows-msvc/release/mcf-afk.exe` 複製到一個新資料夾，雙擊啟動。第一次啟動一樣會跑設定選單，每個步驟和視窗裡的指令都在 [bots/afk/README.md](bots/afk/README.md)。
+建置執行檔:
+
+```powershell
+bun bots/bet/build.js
+powershell -ExecutionPolicy Bypass -File bots/afk/build.ps1
+```
 
 <p align="right">(<a href="#readme-top">回到頂端</a>)</p>
 

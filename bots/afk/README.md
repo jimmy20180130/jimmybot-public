@@ -19,14 +19,7 @@
 | 一台 Windows 10 / 11 電腦 | 要一直開著，關掉就不會掛機 |
 | Minecraft 正版帳號 | 要掛機的帳號，可以好幾個 |
 
-要先自己建置執行檔。裝好 [Rust](https://rustup.rs) (安裝時請一併勾選 Visual Studio C++ Build Tools) 後，在 `bots/afk` 資料夾執行:
-
-```powershell
-rustup toolchain install nightly --component rust-src
-powershell -ExecutionPolicy Bypass -File .\build.ps1
-```
-
-做好的執行檔在 `target\x86_64-pc-windows-msvc\release\mcf-afk.exe`，可以複製到任何資料夾使用。
+到 [Releases](https://github.com/jimmy20180130/jimmybot-public/releases) 找 `afk-v` 開頭的最新版本，下載 `mcf-afk.exe`，放進一個新資料夾。
 
 ## 2. 第一次啟動
 
@@ -100,6 +93,9 @@ interval = 605000             # 單位是毫秒，605000 約 10 分鐘
 **Q: 物理要開嗎?**
 開著時，機器人會像真的玩家一樣受重力，會被水推。只想站著掛機可以關掉，關掉後它會一直站在原地。
 
+**Q: 怎麼更新?**
+啟動時如果有新版本會顯示提示，10 秒內按任意鍵就會自動下載，檢查，換成新版再啟動，不按就先用目前的版本。下載的檔案和發布時的 SHA-256 不同，或新版本無法啟動，都會留在原本的版本。
+
 **Q: 不想真的連線，只想檢查設定檔有沒有寫錯?**
 
 ```powershell
@@ -109,5 +105,6 @@ mcf-afk.exe config.toml --check-config
 ## 7. 技術細節
 
 - 純 Rust 寫成，不用 Java，不用額外安裝任何東西，只用 Windows 內建的功能
-- 整個程式只有一個約 194 KB 的執行檔
+- 整個程式只有一個約 200 KB 的執行檔
+- 自己建置: 裝好 [Rust](https://rustup.rs) (安裝時請一併勾選 Visual Studio C++ Build Tools)，在 `bots/afk` 資料夾執行 `powershell -ExecutionPolicy Bypass -File .\build.ps1`
 - 支援 Minecraft 1.20 ~ 26.3 共 15 個協定版本，物理照原版客戶端實作

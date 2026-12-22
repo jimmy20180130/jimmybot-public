@@ -7,20 +7,10 @@ const { cleanupOldExe, downloadUpdate, settleUpdate } = require('../platform');
 
 const defaultLogger = new Logger('Updater');
 
-function compareVersions(a, b) {
-    const pa = String(a).split('.').map(Number);
-    const pb = String(b).split('.').map(Number);
-    for (let i = 0; i < 3; i++) {
-        const d = (pa[i] || 0) - (pb[i] || 0);
-        if (d) return d > 0 ? 1 : -1;
-    }
-    return 0;
-}
-
 function updateKind(manifest, version) {
     if (!manifest) return 'none';
-    if (compareVersions(version, manifest.minimum) < 0) return 'forced';
-    if (compareVersions(version, manifest.latest) < 0) return 'optional';
+    if (Bun.semver.order(version, manifest.minimum ?? '0.0.0') < 0) return 'forced';
+    if (Bun.semver.order(version, manifest.latest ?? '0.0.0') < 0) return 'optional';
     return 'none';
 }
 
@@ -186,4 +176,4 @@ function askYesNo(question, timeoutMs = 10000) {
     });
 }
 
-module.exports = { compareVersions, updateKind, applyUpdate, restartProcess, cleanupOldExe, ensureLauncher, askYesNo };
+module.exports = { isDevMode, updateKind, applyUpdate, restartProcess, cleanupOldExe, ensureLauncher, askYesNo };

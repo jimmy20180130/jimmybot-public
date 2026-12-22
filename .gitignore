@@ -1,5 +1,6 @@
 node_modules/
 target/
+/bots/bet/dist/
 /bots/*/data/
 config.toml
 config.toml.*

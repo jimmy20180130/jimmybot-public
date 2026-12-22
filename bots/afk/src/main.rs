@@ -14,6 +14,7 @@ mod mcf;
 mod physics;
 mod protocol;
 mod setup;
+mod updater;
 mod windows_api;
 mod world;
 mod world_data;
@@ -96,6 +97,9 @@ fn run() -> Result<(), String> {
             None => return Ok(()),
         }
     };
+    if !check_only {
+        updater::update_if_newer();
+    }
 
     let db = world_data::world_data();
 
